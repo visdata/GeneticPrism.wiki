@@ -1,17 +1,6 @@
 # Appendix
 
-This supplementary appendix provides detailed supporting material referenced in the main paper. The appendix consists of the following sections:
-
-- [Dataset Statistics and Modeling](#dataset-statistics-and-modeling)
-  - [CS Subfield Definition and Statistics](#cs-subfield-definition-and-statistics)
-  - [GeneticFlow Graph Model](#geneticflow-graph-model)
-  - [Sensitivity Analysis on Topic Thresholds](#sensitivity-analysis-on-topic-thresholds)
-- [Integrated Flow Hierarchical Layout Algorithm](#integrated-flow-hierarchical-layout-algorithm)
-  - [Objective](#objective)
-  - [Weighted Crossing](#weighted-crossing)
-  - [Citation Influence Flow Map](#citation-influence-flow-map)
-  - [Complexity and Efficiency Analysis](#complexity-and-efficiency-analysis)
-- [User Evaluation Questionnaire](#user-evaluation-questionnaire)
+This supplementary appendix provides detailed supporting material referenced in the main paper.
 
 ## 1 Dataset Statistics and Modeling
 
