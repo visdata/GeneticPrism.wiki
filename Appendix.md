@@ -73,7 +73,8 @@ The interface preserves all top-3 similarity scores, enabling users to dynamical
 
 In GeneticPrism visualization, we utilize the hierarchical layout algorithm to visualize the prism's per-topic GF sub-graph on each lateral face. However, it overlooks the interactions between the central and related topics. To address this, we propose the Integrated Flow Hierarchical Layout (IFHL) for the GeneticScroll visualization, considering not only the layout of the central graph but also integrating its influence on other topics through the flow map and streamgraph. In contrast to alternative designs of GeneticScroll, which directly draw influence edges after drawing the topic GF sub-graph, our approach integrates the layout of the central graph and influence edges together. As shown in Figure 2(a) to Figure 2(d), three steps are adopted to distinguish the central graph from the newly added influences and effectively prevent visual clutter.
 
-<img src="https://n.ye-sun.com/gallery/2024/202507101230718.png" alt="Steps from the original GF sub-graph layout to the GeneticScroll view. (a) Original per-topic GF sub-graph; (b) GF sub-graph with influence edges; (c) GF sub-graph with influence edges using bundling; (d) GeneticScroll view: add flow map layout for influence edges and place them on the background layer, integrating with influx/efflux streamgraphs" width="100%">
+
+![algorithm](https://github.com/user-attachments/assets/9e9aba24-508f-4985-8f1a-659519df49e6)
 <p align="center">
   <b>Figure 2:</b> Steps from the original GF sub-graph layout to the GeneticScroll view. (a) Original per-topic GF sub-graph; (b) GF sub-graph with influence edges; (c) GF sub-graph with influence edges using bundling; (d) GeneticScroll view: add flow map layout for influence edges and place them on the background layer, integrating with influx/efflux streamgraphs
 </p>
@@ -323,6 +324,6 @@ Open-ended question: Did the topic modelling method in GeneticPrism (which assig
 
 ## References
 
-[1] Luo, X., Sun, Y., Wang, Y., & Qu, H. (2023). GeneticFlow: Visualizing the Citation-Based Evolution of Scientific Impact. IEEE Transactions on Visualization and Computer Graphics.
+[1] Y. Luo, L. Shi, M. Xu et al. Impact-oriented contextual scholar profiling using self-citation graphs. In KDD’ 23, pp. 4572–4583, 2023.
 
-[2] Dattolo, A., & Luccio, F. (2019). VisualBib: A bibliographic visualization tool. Journal of Visual Languages & Computing, 50, 1-12.
+[2] A. Dattolo and M. Corbatto. Visualbib: A novel web app for supporting researchers in the creation, visualization and sharing of bibliographies. Knowledge-Based Systems, 182:104860, 2019.
