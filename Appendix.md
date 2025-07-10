@@ -1,10 +1,6 @@
-# Appendix
+## 1 Dataset Statistics and Modeling
 
-This supplementary appendix provides detailed supporting material referenced in the main paper.
-
-## Dataset Statistics and Modeling
-
-### CS Subfield Definition and Statistics
+### 1.1 CS Subfield Definition and Statistics
 
 <p align="center">
   <b>Table 1:</b> GF graph dataset statistics for 12 CS subfields. This table details each subfield's name, number of authors, topics, papers, links, and corresponding venues and coarse-grained topics.
@@ -27,7 +23,7 @@ This supplementary appendix provides detailed supporting material referenced in 
 
 As described in Section III.A, we selected 12 representative subfields from the CS domain, as shown in Table 1. The table lists two representative venues and coarse-grained topics for each subfield (raw data, the full list of venues and coarse-grained topic can be found in [GitHub](https://github.com/visdata/GeneticPrism)). We then matched the corresponding coarse-grained topic and venues in the MAG database and extracted papers associated with these matched entities, including their authors and citation information, to construct a domain-specific database. For the defined domains, we selected top authors with an h-index above a certain threshold (default is 5, adjustable per field) and built self-citation graphs for each scholar. After constructing the graphs, we utilize the GeneticFlow graph model to conduct node and edge profiling in order to construct the GF graph, thereby identifying core papers and their citation relationships.
 
-### GeneticFlow Graph Model
+### 1.2 GeneticFlow Graph Model
 
 The pre-processed academic data is modeled by GF analytics [1] to compute a GF graph for each recipient/scholar/venue. The GF graph is designed to represent the evolution of a scholar/venue's scientific impact and contribution. Take the GF analytics of a scholar $s$ as an example. His/her full GF graph is defined by $G = \{V, E\}$, where $V$ denotes the set of $n$ paper nodes authored by $s$ and $E$ denotes the set of $m$ reversed self-citation edges among $V$. The reversal of citation links is a key design decision in the GeneticFlow graph model, shifting the focus from citation links to citation influence modeling, which emphasizes influence and potential content inheritance from one paper to another, capturing the chronological progression of research contributions. Each node $v_i$ is further associated with a timestamp $t$ (publication year by default), an ordered list of paper co-authors $A = \{a_1, a_2, \ldots\}$, and an extra set of paper attributes $\Phi$. Each edge $e_{ij} = (v_i, v_j)$ is derived from a citation from paper $v_j$ to $v_i$.
 
@@ -56,7 +52,7 @@ where $N_{a_k}(0, t)$ is the number of papers published by $a_k$ until time $t$,
 
 The graph modeling process mentioned above has been evaluated in the real-world task of scientific award inference, as demonstrated in [1], where the GF model outperforms existing indicator-based and network-based profiling methods. For instance, using a GNN model for award inference in the NLP-ARC domain, the F1 score exceeded predictions based on author-level indicators by 19.8%.
 
-### Sensitivity Analysis on Topic Thresholds
+### 1.3 Sensitivity Analysis on Topic Thresholds
 
 <img src="https://n.ye-sun.com/gallery/2024/202507101229508.png" alt="Sensitivity analysis of the topic-assignment threshold applied to two datasets (VCG: a, c; AI: b, d). (a-b) Mean number of topics per paper versus threshold; (c-d) Density of the N-th highest similarity score versus threshold." width="100%">
 <p align="center">
@@ -73,7 +69,7 @@ Our selection of $\theta = 0.6$ is specifically designed to minimize the number 
 
 The interface preserves all top-3 similarity scores, enabling users to dynamically adjust $\theta$ via a slider and instantly observe impacts on the topical landscape. Decreasing $\theta$ enhances diversity (increasing three-topic assignments), while increasing $\theta$ prioritizes relevance (favoring the top highly relevant topic). This reflects in real time the sensitivity relationships quantified in our analysis.
 
-## Integrated Flow Hierarchical Layout Algorithm
+## 2 Integrated Flow Hierarchical Layout Algorithm
 
 In GeneticPrism visualization, we utilize the hierarchical layout algorithm to visualize the prism's per-topic GF sub-graph on each lateral face. However, it overlooks the interactions between the central and related topics. To address this, we propose the Integrated Flow Hierarchical Layout (IFHL) for the GeneticScroll visualization, considering not only the layout of the central graph but also integrating its influence on other topics through the flow map and streamgraph. In contrast to alternative designs of GeneticScroll, which directly draw influence edges after drawing the topic GF sub-graph, our approach integrates the layout of the central graph and influence edges together. As shown in Figure 2(a) to Figure 2(d), three steps are adopted to distinguish the central graph from the newly added influences and effectively prevent visual clutter.
 
@@ -82,7 +78,7 @@ In GeneticPrism visualization, we utilize the hierarchical layout algorithm to v
   <b>Figure 2:</b> Steps from the original GF sub-graph layout to the GeneticScroll view. (a) Original per-topic GF sub-graph; (b) GF sub-graph with influence edges; (c) GF sub-graph with influence edges using bundling; (d) GeneticScroll view: add flow map layout for influence edges and place them on the background layer, integrating with influx/efflux streamgraphs
 </p>
 
-### Objective
+### 2.1 Objective
 
 The objective of IFHL is to lay out the context edges integrated with the original hierarchical layout. To support the need for overlapping topics, we conduct GF graph partitioning for each topic. We construct a corresponding GF sub-graph for each topic, defined as:
 
@@ -126,7 +122,7 @@ $$
 | Crossing | 2 | $(e_f, e_f)$ | Internal crossing | $\text{cost}(e_1) \cdot \text{cost}(e_2)$ |
 | Crossing | 3 | $(e_p, e_p)$ | External crossing | $\text{cost}(e_1) \cdot \text{cost}(e_2)$ |
 
-### Weighted Crossing
+### 2.2 Weighted Crossing
 
 During the layout of the GF graph, we adhere to the rules that influx/efflux nodes are always positioned on the left and right sides, arranged by year. In detail, we enhanced the Hierarchical Layout provided by GraphViz (DOT) to lay out the whole graph with influence edges and influx/efflux nodes rather than the central graph. As shown in Table 2, we considered fine-grained node types during the layout process. Due to the addition of dummy nodes in the layout process, node types include central nodes $v_c$, influx/efflux nodes $v_p$, dummy nodes $v_{cc}$ between central nodes, and dummy nodes $v_{cp}$ between central and influx/efflux nodes. Edges are divided into segments of central edges $e_c$ and segments of influence edges $e_p$. During the node ordering step, we ensure that influx nodes $v_l$ and efflux nodes $v_r$ are positioned at the extreme left and right of the layout, respectively, as highlighted in Algorithm 1.
 
@@ -206,7 +202,7 @@ We aimed to find an optimal objective where internal crossing was low (primary g
 
 To generalize, we selected $\alpha$ incrementally, stopping when the reduction in internal crossing did not outweigh the increase in external crossing. This algorithm calculates an adaptive $\alpha$, resulting in an enhanced topic GF graph with detailed influence information and minimal deviation from the original layout.
 
-### Citation Influence Flow Map
+### 2.3 Citation Influence Flow Map
 
 **Algorithm 3:** Flow Map Adjustment Algorithm
 ```python
@@ -246,7 +242,7 @@ At each intersection, the total width of all curves is calculated by summing the
 
 The flow map effectively visualizes complex network interactions by combining edge bundling and layout adjustment. Progressive edge widths and clear separation of line flows are achieved, avoiding visual clutter and crossings. This approach realizes a control-point-based Sankey diagram, providing an efficient method for visualizing intricate networks and their interactions.
 
-### Complexity and Efficiency Analysis
+### 2.4 Complexity and Efficiency Analysis
 
 <p align="center">
   <img src="https://n.ye-sun.com/gallery/2024/202507101230255.png" alt="Scalability Analysis: Relationship between Graph Size and Runtime (log scale). (a) node count versus average time cost; (b) node count versus edge count, colored by runtime." width="60%">
@@ -263,7 +259,7 @@ To evaluate real-world user experience, we measured the performance of the WebAs
 
 In summary, our theoretical complexity analysis, combined with empirical runtime benchmarks in both native and deployed WebAssembly environments, provides robust evidence that our layout strategy offers good efficiency and scalability for the target scales of scholor's GF graphs. Achieving responsiveness on par with established systems like VisualBib [2], the client-side architecture effectively ensures real-time interaction at the individual user level even during high concurrent access, enabling the desired interactive exploration of scholarly graphs.
 
-## User Evaluation Questionnaire
+## 3 User Evaluation Questionnaire
 
 
 
